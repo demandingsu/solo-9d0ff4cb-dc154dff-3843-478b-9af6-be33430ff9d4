@@ -1,0 +1,3 @@
+initial foldBar.hidden = true
+desktop console/page errors: none
+mobile errors: none

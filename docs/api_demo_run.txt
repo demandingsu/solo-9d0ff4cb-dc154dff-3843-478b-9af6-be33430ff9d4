@@ -1,0 +1,13 @@
+[health] HTTP 200 -> {'max_grid': 16, 'ok': True, 'service': 'paperproof'}
+[session] sid=845735df851645c58eba94a0af5635a1 初始板 4x4
+[fold] 第一道横折：上半向下 -> HTTP 200，板 4x2，各格层数 [2, 2, 2, 2, 2, 2, 2, 2]
+[fold] 第二道竖折：左半向右 -> HTTP 200，板 2x2，各格层数 [4, 4, 4, 4]
+[stamp] 叠放格(1,1) 盖 ↑ -> {"board_cell": {"x": 0, "y": 0}, "board_dir": [0, -1], "depth": 4, "face": "B", "mark_id": 1, "material_dir": [0, -1], "paper_cell": {"c": 1, "r": 2}}
+[undo 1] 退回 1 道，板 4x2，剩余折痕 1，印记 1 枚
+[undo 2] 退回 1 道，板 4x4，剩余折痕 0，印记 1 枚
+[unfold] 展开反面：印记位于原纸 第 3 行、第 2 列（B 面），原纸上边归正后箭头朝『上』 dir=[0, -1]
+[error-case] 非法缝位 -> HTTP 400 横缝位置 k 必须在 1～3 之间（当前板为 4×4）
+[page] GET / -> HTTP 200, HTML 6638 字节，试印页内容=有
+[demo-api] /api/demo 返回 6 帧轨迹，终态印记 1 枚，sid=9914db40
+
+RESULT: PASS —— 多层盖印、逐道展开、正反面定位朝向全部符合预期

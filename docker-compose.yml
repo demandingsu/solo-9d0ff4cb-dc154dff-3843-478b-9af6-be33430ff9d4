@@ -1,0 +1,12 @@
+services:
+  paperproof:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: paperproof-direction-proof:latest
+    container_name: paperproof-proof
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+    restart: unless-stopped

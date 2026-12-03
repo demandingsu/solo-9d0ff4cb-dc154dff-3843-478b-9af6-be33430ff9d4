@@ -1,0 +1,21 @@
+test_full_demo_trace_and_final_mark (test_engine.TestDemoScenario.test_full_demo_trace_and_final_mark) ... ok
+test_default_and_bounds (test_engine.TestInitialState.test_default_and_bounds) ... ok
+test_invariants_initial (test_engine.TestInitialState.test_invariants_initial) ... ok
+test_size_limits (test_engine.TestInitialState.test_size_limits) ... ok
+test_invalid_ops (test_engine.TestRandomFoldProperties.test_invalid_ops) ... ok
+test_random_folds_then_full_undo (test_engine.TestRandomFoldProperties.test_random_folds_then_full_undo) ... ok
+test_undo_then_refold_different_method (test_engine.TestRandomFoldProperties.test_undo_then_refold_different_method)
+逐道退折后换一种折法：历史序号正确、不变量成立、印记保留。 ... ok
+test_dimensions_and_depth (test_engine.TestSingleHorizontalFold.test_dimensions_and_depth) ... ok
+test_stack_order_and_orientation (test_engine.TestSingleHorizontalFold.test_stack_order_and_orientation) ... ok
+test_stamp_board_up_maps_to_material_down_on_back (test_engine.TestSingleHorizontalFold.test_stamp_board_up_maps_to_material_down_on_back) ... ok
+test_undo_restores_board_but_keeps_mark (test_engine.TestSingleHorizontalFold.test_undo_restores_board_but_keeps_mark) ... ok
+test_mapping (test_engine.TestSingleVerticalFoldMirror.test_mapping) ... ok
+test_stamp_board_left_maps_material_right (test_engine.TestSingleVerticalFoldMirror.test_stamp_board_left_maps_material_right) ... ok
+test_bottom_larger_side (test_engine.TestUnequalFoldOverhang.test_bottom_larger_side) ... ok
+test_depths_and_identities (test_engine.TestUnequalFoldOverhang.test_depths_and_identities) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.291s
+
+OK

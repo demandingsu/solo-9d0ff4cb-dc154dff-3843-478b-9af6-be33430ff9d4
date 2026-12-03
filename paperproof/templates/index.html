@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>包装方向标试印页 · 翻折盖印台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23fff7e6' stroke='%238a6d1d' stroke-width='2'/%3E%3Cpath d='M20 30 L20 12 M13 19 L20 11 L27 19' fill='none' stroke='%23c0392b' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40">
+          <rect x="3" y="3" width="34" height="34" rx="5" fill="#fff7e6" stroke="#8a6d1d" stroke-width="2"/>
+          <path d="M20 30 L20 12 M13 19 L20 11 L27 19" fill="none" stroke="#c0392b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>包装方向标 · 翻折盖印试印页</h1>
+        <p>点格缝选侧翻面叠层 → 选方向点格盖印（只盖最上层朝上的面）→ 逐道退折 → 展开核对正反面与朝向</p>
+      </div>
+    </div>
+    <div class="top-status">
+      <span id="connDot" class="conn-dot" data-state="loading"></span>
+      <span id="connText" class="conn-text">正在连接 Flask…</span>
+      <button id="btnDemo" class="btn btn-demo" type="button">
+        <span class="play-tri" aria-hidden="true"></span>一键演示：多层盖印 + 逐步展开
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage-card" aria-label="试印操作台">
+      <div class="stage-toolbar">
+        <div class="view-tabs" role="tablist" aria-label="视图切换">
+          <button class="tab is-active" data-view="stack" role="tab" aria-selected="true" type="button">叠放操作视图</button>
+          <button class="tab" data-view="front" role="tab" aria-selected="false" type="button">展开 · 正面</button>
+          <button class="tab" data-view="back" role="tab" aria-selected="false" type="button">展开 · 反面</button>
+        </div>
+        <div class="stage-meta" id="stageMeta">准备中…</div>
+      </div>
+
+      <div class="fold-bar" id="foldBar" hidden>
+        <div class="fold-bar-text">
+          <strong id="foldSeamTitle">已选中格缝</strong>
+          <span id="foldSeamDesc"></span>
+        </div>
+        <div class="fold-bar-actions">
+          <button id="foldChoiceA" class="btn btn-fold" type="button"></button>
+          <button id="foldChoiceB" class="btn btn-fold" type="button"></button>
+          <button id="foldCancel" class="btn ghost" type="button">取消选缝</button>
+        </div>
+      </div>
+
+      <div class="board-desk">
+        <div class="board-scroll" id="boardScroll">
+          <svg id="boardSvg" xmlns="http://www.w3.org/2000/svg" role="img"
+               aria-label="纸格操作台，点击格缝折叠，点击格盖印"></svg>
+        </div>
+        <div class="view-caption" id="viewCaption"></div>
+      </div>
+
+      <div class="stage-footer">
+        <div class="dir-block">
+          <div class="dir-label">箭头方向<br><small>（按当前画面）</small></div>
+          <div class="dir-picker" id="dirPicker" role="group" aria-label="选择箭头方向">
+            <button class="dir-btn" data-dir="-1,-1" title="左上" aria-label="左上" type="button">↖</button>
+            <button class="dir-btn is-active" data-dir="0,-1" title="上" aria-label="上" type="button">↑</button>
+            <button class="dir-btn" data-dir="1,-1" title="右上" aria-label="右上" type="button">↗</button>
+            <button class="dir-btn" data-dir="-1,0" title="左" aria-label="左" type="button">←</button>
+            <div class="dir-center" aria-hidden="true">印</div>
+            <button class="dir-btn" data-dir="1,0" title="右" aria-label="右" type="button">→</button>
+            <button class="dir-btn" data-dir="-1,1" title="左下" aria-label="左下" type="button">↙</button>
+            <button class="dir-btn" data-dir="0,1" title="下" aria-label="下" type="button">↓</button>
+            <button class="dir-btn" data-dir="1,1" title="右下" aria-label="右下" type="button">↘</button>
+          </div>
+        </div>
+        <div class="stamp-help">
+          <p id="stampHint">① 选箭头方向　② 点击叠放中的格子盖印。<br>
+          叠放时只绘制最上层朝上一面的印记；已盖箭头固定在原纸面，随翻折一起转动。</p>
+          <p class="hover-readout" id="hoverReadout" aria-live="polite">把鼠标移到格子上可查看该格层数与最上层的原始位置 / 正反面。</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="card">
+        <h2>纸张规格 <span class="card-hint">至多 {{ max_grid }}×{{ max_grid }} 格</span></h2>
+        <div class="form-row">
+          <label class="field">行数
+            <input id="inpRows" type="number" min="1" max="{{ max_grid }}" value="4" inputmode="numeric">
+          </label>
+          <label class="field">列数
+            <input id="inpCols" type="number" min="1" max="{{ max_grid }}" value="4" inputmode="numeric">
+          </label>
+        </div>
+        <div class="btn-row">
+          <button id="btnNew" class="btn btn-primary" type="button">新建纸张</button>
+          <button class="btn ghost preset" data-rows="4" data-cols="4" type="button">4×4</button>
+          <button class="btn ghost preset" data-rows="8" data-cols="8" type="button">8×8</button>
+          <button class="btn ghost preset" data-rows="16" data-cols="16" type="button">16×16</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>折法 / 退折</h2>
+        <p class="tip">在主图点击<b>琥珀色虚线格缝</b>，再选择把哪一侧翻面叠到另一侧。
+        被翻纸包中的多层会整体<b>倒序</b>后落在上方。</p>
+        <div class="btn-row">
+          <button id="btnUndo" class="btn btn-undo" type="button" disabled>↩ 退折一步</button>
+          <button id="btnUnfoldAll" class="btn ghost" type="button" disabled>全部展开</button>
+        </div>
+        <ol class="history-list" id="historyList">
+          <li class="empty">还没有折痕。点一条格缝开始试折。</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>印记与图例</h2>
+        <div class="mark-row">
+          <span class="mark-count" id="markCount">0</span><span>枚箭头已盖在原纸</span>
+          <button id="btnClearMarks" class="btn ghost btn-small" type="button">清空印记</button>
+        </div>
+        <ul class="legend">
+          <li><span class="swatch swatch-front"></span>正面朝上的原纸格（米白）</li>
+          <li><span class="swatch swatch-back"></span>反面朝上的原纸格（淡蓝）</li>
+          <li><span class="legend-arrow">▲</span>盖印箭头（随原纸翻转）</li>
+          <li><span class="legend-badge">×n</span>该叠放格共有 n 层</li>
+          <li><span class="legend-seam"></span>可点击的横 / 竖格缝</li>
+        </ul>
+      </section>
+
+      <section class="card log-card">
+        <h2>操作记录</h2>
+        <ul class="log-list" id="logList">
+          <li class="log-empty">页面加载后会在此记录每一步操作。</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    后端：Flask（翻折 / 盖印几何均由服务端引擎计算）· 前端：原生 SVG + JS，无外部依赖 ·
+    部署：<code>docker compose up --build</code> 后访问 <code>http://localhost:8000</code>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
