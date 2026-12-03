@@ -1,3 +1,7 @@
+test_health_reports_64_limit (test_api.TestHTTPAPI.test_health_reports_64_limit) ... ok
+test_large_fold_stamp_enumerate_undo_refold (test_api.TestHTTPAPI.test_large_fold_stamp_enumerate_undo_refold) ... ok
+test_page_and_proof_route (test_api.TestHTTPAPI.test_page_and_proof_route) ... ok
+test_session_64_and_validation (test_api.TestHTTPAPI.test_session_64_and_validation) ... ok
 test_full_demo_trace_and_final_mark (test_engine.TestDemoScenario.test_full_demo_trace_and_final_mark) ... ok
 test_default_and_bounds (test_engine.TestInitialState.test_default_and_bounds) ... ok
 test_invariants_initial (test_engine.TestInitialState.test_invariants_initial) ... ok
@@ -14,8 +18,18 @@ test_mapping (test_engine.TestSingleVerticalFoldMirror.test_mapping) ... ok
 test_stamp_board_left_maps_material_right (test_engine.TestSingleVerticalFoldMirror.test_stamp_board_left_maps_material_right) ... ok
 test_bottom_larger_side (test_engine.TestUnequalFoldOverhang.test_bottom_larger_side) ... ok
 test_depths_and_identities (test_engine.TestUnequalFoldOverhang.test_depths_and_identities) ... ok
+test_large_thick_undo_refold_matches_legacy (test_lazy_engine.TestDifferentialVsLegacy.test_large_thick_undo_refold_matches_legacy)
+64×64 等分折到 2×2（1024 层/格）→ 盖印 → 跳退若干道 → 换折法， ... ok
+test_random_sequences_small (test_lazy_engine.TestDifferentialVsLegacy.test_random_sequences_small) ... ok
+test_scripted_unequal_and_mid_refold (test_lazy_engine.TestDifferentialVsLegacy.test_scripted_unequal_and_mid_refold) ... ok
+test_64x64_fold_stamp_undo_refold_cycle (test_lazy_engine.TestLargeGridTrialFlow.test_64x64_fold_stamp_undo_refold_cycle) ... ok
+test_fold_and_check_construct_zero_layers (test_lazy_engine.TestLazyStackPrimitives.test_fold_and_check_construct_zero_layers)
+折叠与随折轻量校验不得构造/复制任何 Layer（只建栈表达式节点）。 ... ok
+test_hand_case_2x2_horizontal (test_lazy_engine.TestLazyStackPrimitives.test_hand_case_2x2_horizontal) ... ok
+test_index_by_layer_number_does_not_depend_on_depth (test_lazy_engine.TestLazyStackPrimitives.test_index_by_layer_number_does_not_depend_on_depth) ... ok
+test_snapshot_is_shallow_grid_and_undo_restores (test_lazy_engine.TestLazyStackPrimitives.test_snapshot_is_shallow_grid_and_undo_restores) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 0.291s
+Ran 27 tests in 3.397s
 
 OK

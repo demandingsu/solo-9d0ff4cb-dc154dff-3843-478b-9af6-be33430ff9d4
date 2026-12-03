@@ -1,0 +1,256 @@
+{
+  "sizes": [
+    8,
+    16,
+    32,
+    64
+  ],
+  "target": 2,
+  "fold_repeats": 21,
+  "rows": [
+    {
+      "engine": "legacy(物化栈)",
+      "n": 8,
+      "board": [
+        2,
+        2
+      ],
+      "depth": 16,
+      "setup_ms": 6.390355993062258,
+      "fold_median_ms": 1.4107839670032263,
+      "fold_min_ms": 1.3975461479276419,
+      "work": {
+        "layer_clones": 64,
+        "layer_flips": 32,
+        "snapshot_layers": 64,
+        "board_cells": 4,
+        "to": [
+          2,
+          1
+        ]
+      },
+      "top_ns": 384.93042113259435,
+      "index_ns": 351.8750611692667,
+      "enum_median_ms": 0.0004931353032588959,
+      "enum_count": 16,
+      "checksum": 985902120
+    },
+    {
+      "engine": "new(惰性栈)",
+      "n": 8,
+      "board": [
+        2,
+        2
+      ],
+      "depth": 16,
+      "setup_ms": 0.3393718507140875,
+      "fold_median_ms": 0.020393170416355133,
+      "fold_min_ms": 0.0192238949239254,
+      "work": {
+        "board_cells": 4,
+        "layer_clones": 0,
+        "layer_flips": 0,
+        "snapshot_layers": 0,
+        "snapshot_grid_refs": 4,
+        "nodes_created": {
+          "LeafStack": 0,
+          "ConcatStack": 2,
+          "FlipStack": 2
+        },
+        "layer_inits": 0,
+        "to": [
+          2,
+          1
+        ]
+      },
+      "top_ns": 4937.437700573355,
+      "index_ns": 5369.376176968217,
+      "enum_median_ms": 0.06810994818806648,
+      "enum_count": 16,
+      "checksum": 985902120
+    },
+    {
+      "engine": "legacy(物化栈)",
+      "n": 16,
+      "board": [
+        2,
+        2
+      ],
+      "depth": 64,
+      "setup_ms": 40.70544219575822,
+      "fold_median_ms": 5.65797695890069,
+      "fold_min_ms": 5.607845960184932,
+      "work": {
+        "layer_clones": 256,
+        "layer_flips": 128,
+        "snapshot_layers": 256,
+        "board_cells": 4,
+        "to": [
+          2,
+          1
+        ]
+      },
+      "top_ns": 392.78767071664333,
+      "index_ns": 356.3858801499009,
+      "enum_median_ms": 0.0006298068910837173,
+      "enum_count": 64,
+      "checksum": 1865846944
+    },
+    {
+      "engine": "new(惰性栈)",
+      "n": 16,
+      "board": [
+        2,
+        2
+      ],
+      "depth": 64,
+      "setup_ms": 1.1531449854373932,
+      "fold_median_ms": 0.019416213035583496,
+      "fold_min_ms": 0.019314000383019447,
+      "work": {
+        "board_cells": 4,
+        "layer_clones": 0,
+        "layer_flips": 0,
+        "snapshot_layers": 0,
+        "snapshot_grid_refs": 4,
+        "nodes_created": {
+          "LeafStack": 0,
+          "ConcatStack": 2,
+          "FlipStack": 2
+        },
+        "layer_inits": 0,
+        "to": [
+          2,
+          1
+        ]
+      },
+      "top_ns": 5661.524441093206,
+      "index_ns": 6044.585658237338,
+      "enum_median_ms": 0.2728230319917202,
+      "enum_count": 64,
+      "checksum": 1865846944
+    },
+    {
+      "engine": "legacy(物化栈)",
+      "n": 32,
+      "board": [
+        2,
+        2
+      ],
+      "depth": 256,
+      "setup_ms": 194.28480183705688,
+      "fold_median_ms": 22.769420873373747,
+      "fold_min_ms": 22.495588986203074,
+      "work": {
+        "layer_clones": 1024,
+        "layer_flips": 512,
+        "snapshot_layers": 1024,
+        "board_cells": 4,
+        "to": [
+          2,
+          1
+        ]
+      },
+      "top_ns": 388.71518103405833,
+      "index_ns": 356.0939384624362,
+      "enum_median_ms": 0.0017629936337471008,
+      "enum_count": 256,
+      "checksum": 3881431680
+    },
+    {
+      "engine": "new(惰性栈)",
+      "n": 32,
+      "board": [
+        2,
+        2
+      ],
+      "depth": 256,
+      "setup_ms": 4.073549993336201,
+      "fold_median_ms": 0.019354047253727913,
+      "fold_min_ms": 0.019298167899250984,
+      "work": {
+        "board_cells": 4,
+        "layer_clones": 0,
+        "layer_flips": 0,
+        "snapshot_layers": 0,
+        "snapshot_grid_refs": 4,
+        "nodes_created": {
+          "LeafStack": 0,
+          "ConcatStack": 2,
+          "FlipStack": 2
+        },
+        "layer_inits": 0,
+        "to": [
+          2,
+          1
+        ]
+      },
+      "top_ns": 6462.545718532056,
+      "index_ns": 6920.0128596276045,
+      "enum_median_ms": 1.307948026806116,
+      "enum_count": 256,
+      "checksum": 3881431680
+    },
+    {
+      "engine": "legacy(物化栈)",
+      "n": 64,
+      "board": [
+        2,
+        2
+      ],
+      "depth": 1024,
+      "setup_ms": 1001.4241191092879,
+      "fold_median_ms": 92.21777506172657,
+      "fold_min_ms": 91.05537296272814,
+      "work": {
+        "layer_clones": 4096,
+        "layer_flips": 2048,
+        "snapshot_layers": 4096,
+        "board_cells": 4,
+        "to": [
+          2,
+          1
+        ]
+      },
+      "top_ns": 386.5866409614682,
+      "index_ns": 352.40239929407835,
+      "enum_median_ms": 0.004774890840053558,
+      "enum_count": 1024,
+      "checksum": 2156907008
+    },
+    {
+      "engine": "new(惰性栈)",
+      "n": 64,
+      "board": [
+        2,
+        2
+      ],
+      "depth": 1024,
+      "setup_ms": 16.931195044890046,
+      "fold_median_ms": 0.01951097510755062,
+      "fold_min_ms": 0.019431114196777344,
+      "work": {
+        "board_cells": 4,
+        "layer_clones": 0,
+        "layer_flips": 0,
+        "snapshot_layers": 0,
+        "snapshot_grid_refs": 4,
+        "nodes_created": {
+          "LeafStack": 0,
+          "ConcatStack": 2,
+          "FlipStack": 2
+        },
+        "layer_inits": 0,
+        "to": [
+          2,
+          1
+        ]
+      },
+      "top_ns": 7210.641449782997,
+      "index_ns": 7581.078442744911,
+      "enum_median_ms": 5.14958193525672,
+      "enum_count": 1024,
+      "checksum": 2156907008
+    }
+  ]
+}

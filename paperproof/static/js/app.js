@@ -15,6 +15,8 @@
   var sid = null;
   var ui = { view: "stack", dir: [0, -1], seam: null, busy: false };
   var toastTimer = null;
+  // 纸格上限由服务端模板注入（试印页已放宽到 64×64），缺省回退 64。
+  var MAX_GRID = Number(window.PAPERPROOF_MAX_GRID) || 64;
 
   var svg = document.getElementById("boardSvg");
   var stageMeta = document.getElementById("stageMeta");
@@ -143,9 +145,18 @@
   }
 
   // ------------------------------------------------------------- render: stack
+  // 大纸（到 64×64）时按可读的屏幕格宽设定 CSS 宽度，超出卡片则横向滚动；
+  // 只改 CSS 尺寸，不动 viewBox（坐标换算仍以 viewBox 格单位为准）。
+  function fitSvgCss(cols) {
+    var cssWidth = Math.max(720, cols * 20); // 小纸保持约 720px 大格；大纸每格≥20px
+    svg.style.maxWidth = "none";
+    svg.style.width = cssWidth + "px";
+  }
+
   function renderStack() {
     var b = S.board, W = b.w, H = b.h;
     svg.setAttribute("viewBox", "0 0 " + W * CELL + " " + H * CELL);
+    fitSvgCss(W);
     svg.classList.toggle("demo-busy", ui.busy);
 
     var html = [];
@@ -222,6 +233,7 @@
     var vw = ox + C * CELL + 12;
     var vh = oy + R * CELL + 12;
     svg.setAttribute("viewBox", "0 0 " + vw + " " + vh);
+    fitSvgCss(C);
     svg.classList.remove("demo-busy");
 
     var fill = view === "front" ? "#fffdf3" : "#e9f0fb";
@@ -512,8 +524,9 @@
   document.getElementById("btnNew").addEventListener("click", function () {
     var rows = parseInt(document.getElementById("inpRows").value, 10);
     var cols = parseInt(document.getElementById("inpCols").value, 10);
-    if (!Number.isInteger(rows) || !Number.isInteger(cols) || rows < 1 || rows > 16 || cols < 1 || cols > 16) {
-      showToast("行数和列数必须是 1～16 的整数", true);
+    if (!Number.isInteger(rows) || !Number.isInteger(cols) ||
+        rows < 1 || rows > MAX_GRID || cols < 1 || cols > MAX_GRID) {
+      showToast("行数和列数必须是 1～" + MAX_GRID + " 的整数", true);
       return;
     }
     newPaper(rows, cols);
@@ -638,8 +651,8 @@
     var params = new URLSearchParams(location.search);
     var rows = parseInt(params.get("rows") || "4", 10);
     var cols = parseInt(params.get("cols") || "4", 10);
-    if (!(rows >= 1 && rows <= 16)) rows = 4;
-    if (!(cols >= 1 && cols <= 16)) cols = 4;
+    if (!(rows >= 1 && rows <= MAX_GRID)) rows = 4;
+    if (!(cols >= 1 && cols <= MAX_GRID)) cols = 4;
     document.getElementById("inpRows").value = rows;
     document.getElementById("inpCols").value = cols;
     setConn("loading", "正在连接 Flask…");

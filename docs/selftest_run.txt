@@ -1,0 +1,9 @@
+ssss.......................
+----------------------------------------------------------------------
+Ran 27 tests in 2.462s
+
+OK (skipped=4)
+
+OK: 全部引擎测试通过。
+端到端 HTTP 验证：先启动服务（python3 -m paperproof.server 或 docker compose up --build），
+然后运行 python3 scripts/demo_api.py http://127.0.0.1:8000

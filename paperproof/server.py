@@ -137,6 +137,46 @@ def create_app() -> Flask:
             return jsonify({"ok": False, "error": "会话不存在或已过期"}), 404
         return jsonify({"ok": True, "sid": sid, "state": session.payload()})
 
+    @app.get("/api/stack/layers")
+    def stack_layers():
+        """自底向上枚举某个叠放格栈内的每一层（原纸格 / 朝面 / 方向映射）。
+
+        折叠与取栈顶都走惰性表达式、不展开整栈；本接口是「需要核对时」的
+        显式枚举入口，返回顺序即栈自底向上的层序。
+        """
+        sid = request.args.get("sid") or request.headers.get("X-Session-Id") or request.cookies.get("paperproof_sid")
+        session = store.get(sid)
+        if session is None:
+            return jsonify({"ok": False, "error": "会话不存在或已过期"}), 404
+        try:
+            x = int(request.args.get("x", 0))
+            y = int(request.args.get("y", 0))
+            layers = session.enumerate_stack(x, y)
+        except (PaperError, TypeError, ValueError) as exc:
+            return jsonify({"ok": False, "error": str(exc)}), 400
+        return jsonify(
+            {
+                "ok": True,
+                "sid": sid,
+                "x": x,
+                "y": y,
+                "depth": len(layers),
+                "layers": [
+                    {
+                        "index": i,
+                        "c": layer.oc,
+                        "r": layer.orow,
+                        "face": layer.face,
+                        "mx": layer.mx,
+                        "my": layer.my,
+                        # 材料坐标方向 -> 板坐标方向的符号映射：B=(mx*Px, my*Py)
+                        "material_to_board": [layer.mx, layer.my],
+                    }
+                    for i, layer in enumerate(layers)
+                ],
+            }
+        )
+
     # ------------------------------------------------------------------ actions
     @app.post("/api/fold")
     def fold():
@@ -150,7 +190,7 @@ def create_app() -> Flask:
             k = int(data.get("k"))
             side = str(data.get("side", ""))
             record = session.fold(axis, k, side)
-            session.assert_invariants()
+            session.check_board()  # 随折轻量校验：只核对板矩形/栈深汇总，不展开厚栈
         except (PaperError, TypeError, ValueError) as exc:
             return jsonify({"ok": False, "error": str(exc)}), 400
         return jsonify(

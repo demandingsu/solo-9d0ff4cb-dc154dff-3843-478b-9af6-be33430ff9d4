@@ -1,0 +1,37 @@
+[PASS] 健康检查 200  :: {'max_grid': 64, 'ok': True, 'service': 'paperproof'}
+[PASS] 上限已放宽到 64  :: max_grid=64
+[PASS] 新建 64×64 会话  :: 120ms
+[PASS] 初始板 64×64 / 4096 格
+[PASS] 第  1 道折 h k=32 top -> 板 64×32  :: HTTP 200 68.7ms，深度集合=[2]…
+[PASS] 第  2 道折 v k=32 left -> 板 32×32  :: HTTP 200 50.2ms，深度集合=[4]…
+[PASS] 第  3 道折 h k=16 top -> 板 32×16  :: HTTP 200 43.1ms，深度集合=[8]…
+[PASS] 第  4 道折 v k=16 left -> 板 16×16  :: HTTP 200 39.7ms，深度集合=[16]…
+[PASS] 第  5 道折 h k=8 top -> 板 16×8  :: HTTP 200 51.2ms，深度集合=[32]…
+[PASS] 第  6 道折 v k=8 left -> 板 8×8  :: HTTP 200 35.7ms，深度集合=[64]…
+[PASS] 第  7 道折 h k=4 top -> 板 8×4  :: HTTP 200 35.0ms，深度集合=[128]…
+[PASS] 第  8 道折 v k=4 left -> 板 4×4  :: HTTP 200 35.1ms，深度集合=[256]…
+[PASS] 第  9 道折 h k=2 top -> 板 4×2  :: HTTP 200 35.3ms，深度集合=[512]…
+[PASS] 第 10 道折 v k=2 left -> 板 2×2  :: HTTP 200 34.2ms，深度集合=[1024]…
+[PASS] 十道折后板为 2×2 且每格 1024 层  :: [1024, 1024, 1024, 1024]
+[PASS] 厚叠层盖印成功  :: 47.9ms stamp={"board_cell": {"x": 0, "y": 0}, "board_dir": [0, -1], "depth": 1024, "face": "B", "mark_id": 1, "material_dir": [0, -1], "paper_cell": {"c": 61, "r": 62}}
+[PASS] 枚举接口返回 1024 层  :: HTTP 200
+[PASS] 枚举栈顶 == 盖印目标层  :: top=61,62,B stamp={'c': 61, 'r': 62},B
+[PASS] 栈顶方向映射与盖印材料方向一致  :: mapped=[0, -1] material_dir=[0, -1] sign=(-1,1)
+[PASS] 栈底层身份为原纸 (0,?) 之一且符号合法
+[PASS] 全板枚举层总数=4096  :: total=4096
+[PASS] 64×64 每个原纸格恰好出现一次
+[PASS] 历史跳退 6 道回到 16×16 中途状态  :: undone=6 board=16x16 folds=4
+[PASS] 跳退后印记仍在（1 枚）
+[PASS] 跳退后各格深度之和仍为 4096  :: sum=4096
+[PASS] 中途换折法（不等分 h k=3 bottom）-> 板 16×13  :: HTTP 200 36.6ms board=16x13
+[PASS] 换折后深度之和仍为 4096（每层状态准确）  :: sum=4096
+[PASS] 换折后逐格枚举 208 个栈全部成功且总层=4096  :: enum_total=4096
+[PASS] 换折后再盖印成功（共 2 枚）  :: {"board_cell": {"x": 0, "y": 0}, "board_dir": [1, 0], "depth": 16, "face": "B", "mark_id": 2, "material_dir": [1, 0], "paper_cell": {"c": 48, "r": 63}}
+[PASS] 全部跳退回 64×64 平铺、无折痕  :: board=64x64
+[PASS] 两枚印记全部留在原纸面
+[PASS] 展开正/反视图共能核对到 2 枚箭头  :: front=0 back=2
+[PASS] 65 格被拒绝（400）  :: 纸格尺寸必须在 1～64 之间（收到 65×4）
+[PASS] 非法缝位返回 400  :: 横缝位置 k 必须在 1～63 之间（当前板为 64×64）
+[PASS] 试印页 HTML 含 64 上限与 app.js  :: 7256 字节
+
+TRIAL RESULT: PASS —— 64×64 大纸十折到 2×2/1024 层、盖印、枚举核对、跳退 6 道、中途换折法、再盖印、全退展开全部符合预期

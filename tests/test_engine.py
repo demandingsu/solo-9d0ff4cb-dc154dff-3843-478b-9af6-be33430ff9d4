@@ -22,7 +22,8 @@ class TestInitialState(unittest.TestCase):
     def test_size_limits(self):
         PaperSession(1, 1)
         PaperSession(16, 16)
-        for bad in [(0, 4), (17, 4), (4, 0), (4, 17), ("4", 4)]:
+        PaperSession(64, 64)  # 试印页上限已放宽到 64×64
+        for bad in [(0, 4), (65, 4), (4, 0), (4, 65), ("4", 4)]:
             with self.assertRaises(PaperError):
                 PaperSession(*bad)
 
